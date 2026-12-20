@@ -1,0 +1,84 @@
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color:#dcdcdc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+main{
+  border: 2px solid gray;
+  border-radius: 10px;
+  padding: 15px;
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 25px;
+  background-color: #d2d2d2;
+}
+
+h3{
+  font-weight: bold;
+}
+
+h5{
+  color: rgb(141, 141, 141);
+  font-weight: lighter;
+}
+
+section{
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr)) ;
+}
+
+section>div{
+  width: 60px;
+  height: 60px;
+  border: 2px solid gray;
+  border-radius: 8px;
+  background-color: rgb(182, 180, 180);
+  color: gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  font-size: x-large;
+  font-weight: bold;
+}
+
+.btn{
+  align-content: end;
+}
+
+button{
+  background-color: rgb(27, 27, 190);
+  color: whitesmoke;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.correct{
+  border-color: green;
+  color: green;
+  background-color: greenyellow;
+}
+
+.guess{
+  border-color: blue;
+  color: blue;
+  background-color: skyblue;
+}
