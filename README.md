@@ -33,7 +33,7 @@ Live demo : https://rimsha-shoukat.github.io/games/ticTacToe/
 
 ### 📌 MemoryMatch
 
-A 4x4 grid with 8 emoji pairs single-player game. Where player flip each title one by one to find pairs.
+A 4x4 grid with 8 emoji pairs single-player game. Where player flip each grid one by one to find pairs.
 
 Live demo : https://rimsha-shoukat.github.io/games/memoryMatch/
 
