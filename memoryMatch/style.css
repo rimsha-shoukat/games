@@ -59,13 +59,17 @@ section>div{
 }
 
 .btn{
-  align-content: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 20px;
 }
 
 button{
   background-color: rgb(27, 27, 190);
   color: whitesmoke;
-  border: 0;
+  border: 2px solid rgb(27, 27, 190);
   border-radius: 8px;
   padding: 8px 18px;
   cursor: pointer;
@@ -81,6 +85,11 @@ button{
   border-color: blue;
   color: blue;
   background-color: skyblue;
+}
+
+.active{
+  background-color: rgb(176, 176, 176);
+  border: 2px solid gray;
 }
 
 .flipCard{
