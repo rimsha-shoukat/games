@@ -73,7 +73,7 @@ function drop(col) {
         currentPlayer = currentPlayer === 1 ? 2 : 1;
         updateStatus();
     }
-    if (mode === 2 && currentPlayer === 2 && !gameOver) {
+    if (mode === 1 && currentPlayer === 2 && !gameOver) {
         setArrows(false);
         setTimeout(() => {
             botMove();
@@ -123,38 +123,22 @@ function resetScores() {
 initGrid();
 
 let offlineMode = document.querySelector(".offline");
-let onlineMode = document.querySelector(".online");
 let botMode = document.querySelector(".bot");
 
 offlineMode.addEventListener("click", () => {
     mode = 0;
     offlineMode.classList.remove("btn-secondary");
     offlineMode.classList.add("btn-primary");
-    onlineMode.classList.remove("btn-primary");
-    onlineMode.classList.add("btn-secondary");
     botMode.classList.remove("btn-primary");
     botMode.classList.add("btn-secondary");
     resetScores();
 
-});
-
-onlineMode.addEventListener("click", () => {
-    mode = 1;
-    offlineMode.classList.add("btn-secondary");
-    offlineMode.classList.remove("btn-primary");
-    onlineMode.classList.add("btn-primary");
-    onlineMode.classList.remove("btn-secondary");
-    botMode.classList.remove("btn-primary");
-    botMode.classList.add("btn-secondary");
-    resetScores();
 });
 
 botMode.addEventListener("click", () => {
-    mode = 2;
+    mode = 1;
     offlineMode.classList.add("btn-secondary");
     offlineMode.classList.remove("btn-primary");
-    onlineMode.classList.remove("btn-primary");
-    onlineMode.classList.add("btn-secondary");
     botMode.classList.add("btn-primary");
     botMode.classList.remove("btn-secondary");
     resetScores();
