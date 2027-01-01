@@ -1,5 +1,6 @@
 const ROWS = 6, COLS = 7;
 let grid, currentPlayer, gameOver, scores = [0, 0], round = 1;
+let mode = 0;
 
 function initGrid() {
     grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
@@ -19,8 +20,6 @@ function renderBoard() {
             cell.className = 'cell';
             if (grid[r][c] === 1) cell.classList.add('p1');
             if (grid[r][c] === 2) cell.classList.add('p2');
-            // cell.dataset.r = r;
-            // cell.dataset.c = c;
             pg.appendChild(cell);
         }
     }
@@ -74,6 +73,13 @@ function drop(col) {
         currentPlayer = currentPlayer === 1 ? 2 : 1;
         updateStatus();
     }
+    if (mode === 2 && currentPlayer === 2 && !gameOver) {
+        setArrows(false);
+        setTimeout(() => {
+            botMove();
+            if (!gameOver) setArrows(true);
+        }, 400);
+    }
 }
 
 function highlightWin(cells) {
@@ -115,3 +121,88 @@ function resetScores() {
 }
 
 initGrid();
+
+let offlineMode = document.querySelector(".offline");
+let onlineMode = document.querySelector(".online");
+let botMode = document.querySelector(".bot");
+
+offlineMode.addEventListener("click", () => {
+    mode = 0;
+    offlineMode.classList.remove("btn-secondary");
+    offlineMode.classList.add("btn-primary");
+    onlineMode.classList.remove("btn-primary");
+    onlineMode.classList.add("btn-secondary");
+    botMode.classList.remove("btn-primary");
+    botMode.classList.add("btn-secondary");
+    resetScores();
+
+});
+
+onlineMode.addEventListener("click", () => {
+    mode = 1;
+    offlineMode.classList.add("btn-secondary");
+    offlineMode.classList.remove("btn-primary");
+    onlineMode.classList.add("btn-primary");
+    onlineMode.classList.remove("btn-secondary");
+    botMode.classList.remove("btn-primary");
+    botMode.classList.add("btn-secondary");
+    resetScores();
+});
+
+botMode.addEventListener("click", () => {
+    mode = 2;
+    offlineMode.classList.add("btn-secondary");
+    offlineMode.classList.remove("btn-primary");
+    onlineMode.classList.remove("btn-primary");
+    onlineMode.classList.add("btn-secondary");
+    botMode.classList.add("btn-primary");
+    botMode.classList.remove("btn-secondary");
+    resetScores();
+});
+
+function botMove() {
+    function getAvailableRow(col) {
+        for (let r = ROWS - 1; r >= 0; r--) {
+            if (grid[r][col] === 0) return r;
+        }
+        return -1;
+    }
+
+    function isWinningMove(col, player) {
+        const row = getAvailableRow(col);
+        if (row === -1) return false;
+
+        grid[row][col] = player;
+        const savedPlayer = currentPlayer;
+        currentPlayer = player;
+        const wins = checkWin(row, col) !== null;
+        currentPlayer = savedPlayer;
+        grid[row][col] = 0;
+
+        return wins;
+    }
+
+    for (let c = 0; c < COLS; c++) {
+        if (isWinningMove(c, 2)) {
+            drop(c);
+            return;
+        }
+    }
+
+    for (let c = 0; c < COLS; c++) {
+        if (isWinningMove(c, 1)) {
+            drop(c);
+            return;
+        }
+    }
+
+    const validCols = [];
+    for (let c = 0; c < COLS; c++) {
+        if (getAvailableRow(c) !== -1) validCols.push(c);
+    }
+
+    if (validCols.length > 0) {
+        const randomCol = validCols[Math.floor(Math.random() * validCols.length)];
+        drop(randomCol);
+    }
+}
